@@ -1,0 +1,52 @@
+<app-home></app-home>
+<h3 class="my-5 mb-3">Create  New Reservation</h3>
+<form [formGroup]="reservationform" (ngSubmit)="onSubmit()">
+<div class="row mb-3">
+<div class="col">
+
+    <label class="form-label">Check-In-Date:</label>
+    <input class="form-control" type="date" formControlName="checkinDate">
+    <small  class="text-danger" *ngIf="reservationform.get('checkinDate')?.invalid 
+     && reservationform.get('checkinDate')?.touched"  >Check-In-Date is Required</small>
+</div>
+<div class="col">
+
+    <label class="form-label">Check-Out-Date:</label>
+    <input class="form-control"  type="date" formControlName="checkoutDate">
+      <small  class="text-danger" *ngIf="reservationform.get('checkoutDate')?.invalid 
+     && reservationform.get('checkoutDate')?.touched"  >Check-Out-Date is Required</small>
+
+
+</div>
+</div>
+
+<div class="row mb-3">
+<div class="col">
+   
+    <label class="form-label">Guest Name:</label>
+    <input class="form-control"  type="text" formControlName="guestname">
+       <small  class="text-danger" *ngIf="reservationform.get('guestname')?.invalid 
+     && reservationform.get('guestname')?.touched"  >Guest Name is Required</small>
+
+</div>
+<div class="col">
+ <label class="form-label">Guest Email:</label>
+    <input class="form-control"  type="email" formControlName="guestemail">
+     <small  class="text-danger" *ngIf="reservationform.get('guestemail')?.invalid 
+     && reservationform.get('guestemail')?.touched"  >Guest Email is Required</small>
+</div>
+</div>
+
+<div class="row mb-3">
+   <div class="col-3">
+    <label class="form-label">Room Number:</label>
+    <input class="form-control"  type="number" formControlName="room">
+        <small class="text-danger" *ngIf="reservationform.get('room')?.invalid 
+     && reservationform.get('room')?.touched"  >Room Number is Required</small>
+
+</div>
+</div>
+
+
+<button class="btn btn-primary" type="submit" [disabled]="reservationform.invalid">Submit</button>
+</form>
